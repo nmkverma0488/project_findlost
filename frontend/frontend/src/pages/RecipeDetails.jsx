@@ -8,6 +8,7 @@ import dosa from '../assets/Dosa.jpg'
 import noodles from '../assets/noodles.avif'
 import paneer from '../assets/Paneer Butter Masala.jpg'
 import pasta from '../assets/White Sause pasta.jpg'
+import CheesePizza from '../assets/cheesePizza.jpg'
 import { useLoaderData } from 'react-router-dom'
 
 const foodImages = {
@@ -18,6 +19,8 @@ const foodImages = {
     'noodles.avif': noodles,
     'Paneer Butter Masala.jpg': paneer,
     'White Sause pasta.jpg': pasta,
+    'cheesePizza.jpg':CheesePizza,
+    'red sauce pasta':RedSaucePasta,
     'foodrecipe.avif': foodBanner
 }
 
