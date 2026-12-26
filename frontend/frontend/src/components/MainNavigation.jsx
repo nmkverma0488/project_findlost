@@ -1,12 +1,18 @@
 import React from 'react'
-const MainNavigation =()=>{
-    retrun (
-        <nav>
-            <h2>
-                FoodRecipe
-            </h2>
-        </nav>
-    );
+import { Outlet } from 'react-router-dom'
+import Navbar from './Navbar'
+import Footer from './Footer'
 
-};
+const MainNavigation = () => {
+    return (
+        <>
+            <Navbar />
+            <main>
+                <Outlet />
+            </main>
+            <Footer />
+        </>
+    )
+}
+
 export default MainNavigation
