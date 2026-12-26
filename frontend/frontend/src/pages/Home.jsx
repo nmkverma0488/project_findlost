@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import foodRecipe from '../assets/foodBanner.jpg'
+import foodRecipe from '../assets/foodrecipe.avif'
 import RecipeItems from '../components/Recipe'
 import { useNavigate } from 'react-router-dom'
 import Modal from '../components/Modal'

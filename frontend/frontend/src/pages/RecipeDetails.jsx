@@ -1,6 +1,6 @@
 import React from 'react'
 import profileImg from '../assets/profile image.jpg'
-import foodBanner from '../assets/foodBanner.jpg'
+import foodBanner from '../assets/foodrecipe.avif'
 import burger from '../assets/burger-1.webp'
 import pizza from '../assets/cheesePizza.jpg'
 import choleBhature from '../assets/chote bature.jpg'
@@ -18,7 +18,7 @@ const foodImages = {
     'noodles.avif': noodles,
     'Paneer Butter Masala.jpg': paneer,
     'White Sause pasta.jpg': pasta,
-    'foodBanner.jpg': foodBanner
+    'foodrecipe.avif': foodBanner
 }
 
 export default function RecipeDetails() {
