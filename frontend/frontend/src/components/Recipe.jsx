@@ -14,8 +14,7 @@ import dosa from '../assets/Dosa.jpg'
 import noodles from '../assets/noodles.avif'
 import paneer from '../assets/Paneer Butter Masala.jpg'
 import pasta from '../assets/White Sause pasta.jpg'
-import CheezePizza from '../assets/cheesePizza.jpg'
-import Redsaucepasta from '../assets/red sauce pasta.jpg'
+
 
 
 const foodImages = {
@@ -26,8 +25,6 @@ const foodImages = {
     'noodles.avif': noodles,
     'Paneer Butter Masala.jpg': paneer,
     'White Sause pasta.jpg': pasta,
-    'cheezePizza.jpg':CheezePizza,
-     'red sauce pasta':RedSaucePasta,
     'foodrecipe.avif': foodBanner
 }
 
