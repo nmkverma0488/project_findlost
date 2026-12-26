@@ -134,6 +134,8 @@ export default function EditRecipe() {
                         <option value="noodles.avif">Noodles</option>
                         <option value="Paneer Butter Masala.jpg">Paneer Butter Masala</option>
                         <option value="White Sause pasta.jpg">White Sauce Pasta</option>
+                         <option value="cheesePizza.jpg">CheesePizza</option>
+                         <option value="red sauce pasta.jpg">RedSaucePasta</option>
                     </select>
                 </div>
 
