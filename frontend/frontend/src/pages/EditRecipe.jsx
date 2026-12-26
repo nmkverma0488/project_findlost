@@ -3,68 +3,143 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 export default function EditRecipe() {
-    const [recipeData, setRecipeData] = useState({})
-    const navigate = useNavigate()
-    const{id}=useParams()
+    const [recipeData, setRecipeData] = useState({
+        title: '',
+        ingredients: '',
+        instruction: '',
+        time: '',
+        coverImage: ''
+    })
 
-    useEffect(()=>{
-        const getData=async()=>{
-            await axios.get(`http://localhost:5000/recipe/${id}`)
-            .then(response=>{
-                let res=response.data
+    const navigate = useNavigate()
+    const { id } = useParams()
+
+    useEffect(() => {
+        const getData = async () => {
+            try {
+                const response = await axios.get(`http://localhost:5000/recipe/${id}`)
+                const res = response.data
+
                 setRecipeData({
-                    title:res.title,
-                    ingredients:res.ingredients.join(","),
-                    instructions:res.instructions,
-                    time:res.time
+                    title: res.title || '',
+                    ingredients: res.ingredients.join(", "),
+                    instruction: res.instruction || '',
+                    time: res.time || '',
+                    coverImage: res.coverImage || ''
                 })
-            })
+            } catch (error) {
+                console.log("Error fetching recipe:", error.message)
+                alert("Unable to load recipe.")
+            }
         }
+
         getData()
-    },[])
+    }, [id])
 
     const onHandleChange = (e) => {
-        let val = (e.target.name === "ingredients") ? e.target.value.split(",") : (e.target.name === "file") ? e.target.files[0] : e.target.value
-        setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
+        setRecipeData(pre => ({
+            ...pre,
+            [e.target.name]: e.target.value
+        }))
     }
+
     const onHandleSubmit = async (e) => {
         e.preventDefault()
-        console.log(recipeData)
-        await axios.put(`http://localhost:5000/recipe/${id}`, recipeData,{
-            headers:{
-                'Content-Type':'multipart/form-data',
-                'authorization':'bearer '+localStorage.getItem("token")
+
+        try {
+            const data = {
+                ...recipeData,
+                ingredients: recipeData.ingredients
+                    .split(',')
+                    .map(item => item.trim())
+                    .filter(item => item !== '')
             }
-        })
-            .then(() => navigate("/myRecipe"))
+
+            await axios.put(`http://localhost:5000/recipe/${id}`, data)
+
+            alert("Recipe updated successfully!")
+            navigate("/myRecipe")
+        } catch (error) {
+            console.log("Error updating recipe:", error.response?.data || error.message)
+            alert("Unable to update recipe.")
+        }
     }
+
     return (
-        <>
-            <div className='container'>
-                <form className='form' onSubmit={onHandleSubmit}>
-                    <div className='form-control'>
-                        <label>Title</label>
-                        <input type="text" className='input' name="title" onChange={onHandleChange} value={recipeData.title}></input>
-                    </div>
-                    <div className='form-control'>
-                        <label>Time</label>
-                        <input type="text" className='input' name="time" onChange={onHandleChange} value={recipeData.time}></input>
-                    </div>
-                    <div className='form-control'>
-                        <label>Ingredients</label>
-                        <textarea type="text" className='input-textarea' name="ingredients" rows="5" onChange={onHandleChange} value={recipeData.ingredients}></textarea>
-                    </div>
-                    <div className='form-control'>
-                        <label>Instructions</label>
-                        <textarea type="text" className='input-textarea' name="instructions" rows="5" onChange={onHandleChange} value={recipeData.instructions}></textarea>
-                    </div>
-                    <div className='form-control'>
-                        <label>Recipe Image</label>
-                        <input type="file" className='input' name="file" onChange={onHandleChange}></input>
-                    </div>
-                    <button type="submit">Edit Recipe</button>
-                </form>
-            </div>
-        </>
+        <div className='container'>
+            <form className='form' onSubmit={onHandleSubmit}>
+
+                <div className='form-control'>
+                    <label>Title</label>
+                    <input
+                        type="text"
+                        className='input'
+                        name="title"
+                        onChange={onHandleChange}
+                        value={recipeData.title}
+                        required
+                    />
+                </div>
+
+                <div className='form-control'>
+                    <label>Time</label>
+                    <input
+                        type="text"
+                        className='input'
+                        name="time"
+                        onChange={onHandleChange}
+                        value={recipeData.time}
+                        required
+                    />
+                </div>
+
+                <div className='form-control'>
+                    <label>Ingredients</label>
+                    <textarea
+                        className='input-textarea'
+                        name="ingredients"
+                        rows="5"
+                        onChange={onHandleChange}
+                        value={recipeData.ingredients}
+                        required
+                    />
+                </div>
+
+                <div className='form-control'>
+                    <label>Instructions</label>
+                    <textarea
+                        className='input-textarea'
+                        name="instruction"
+                        rows="5"
+                        onChange={onHandleChange}
+                        value={recipeData.instruction}
+                        required
+                    />
+                </div>
+
+                <div className='form-control'>
+                    <label>Recipe Image</label>
+                    <select
+                        className='input'
+                        name="coverImage"
+                        value={recipeData.coverImage}
+                        onChange={onHandleChange}
+                        required
+                    >
+                        <option value="">Select Recipe Image</option>
+                        <option value="burger-1.webp">Burger</option>
+                        <option value="cheesePizza.jpg">Cheese Pizza</option>
+                        <option value="chote bature.jpg">Chole Bhature</option>
+                        <option value="Dosa.jpg">Dosa</option>
+                        <option value="noodles.avif">Noodles</option>
+                        <option value="Paneer Butter Masala.jpg">Paneer Butter Masala</option>
+                        <option value="White Sause pasta.jpg">White Sauce Pasta</option>
+                    </select>
+                </div>
+
+                <button type="submit">Edit Recipe</button>
+
+            </form>
+        </div>
     )
 }
