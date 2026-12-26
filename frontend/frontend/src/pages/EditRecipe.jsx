@@ -22,13 +22,15 @@ export default function EditRecipe() {
 
                 setRecipeData({
                     title: res.title || '',
-                    ingredients: res.ingredients.join(", "),
+                    ingredients: Array.isArray(res.ingredients)
+                        ? res.ingredients.join(", ")
+                        : res.ingredients || '',
                     instruction: res.instruction || '',
                     time: res.time || '',
                     coverImage: res.coverImage || ''
                 })
             } catch (error) {
-                console.log("Error fetching recipe:", error.message)
+                console.log("Error fetching recipe:", error.response?.data || error.message)
                 alert("Unable to load recipe.")
             }
         }
@@ -47,6 +49,8 @@ export default function EditRecipe() {
         e.preventDefault()
 
         try {
+            const token = localStorage.getItem("token")
+
             const data = {
                 ...recipeData,
                 ingredients: recipeData.ingredients
@@ -55,7 +59,15 @@ export default function EditRecipe() {
                     .filter(item => item !== '')
             }
 
-            await axios.put(`http://localhost:5000/recipe/${id}`, data)
+            await axios.put(
+                `http://localhost:5000/recipe/${id}`,
+                data,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
 
             alert("Recipe updated successfully!")
             navigate("/myRecipe")
@@ -68,7 +80,6 @@ export default function EditRecipe() {
     return (
         <div className='container'>
             <form className='form' onSubmit={onHandleSubmit}>
-
                 <div className='form-control'>
                     <label>Title</label>
                     <input
@@ -134,13 +145,11 @@ export default function EditRecipe() {
                         <option value="noodles.avif">Noodles</option>
                         <option value="Paneer Butter Masala.jpg">Paneer Butter Masala</option>
                         <option value="White Sause pasta.jpg">White Sauce Pasta</option>
-                         <option value="cheesePizza.jpg">CheesePizza</option>
-                         <option value="red sauce pasta.jpg">RedSaucePasta</option>
+                        
                     </select>
                 </div>
 
                 <button type="submit">Edit Recipe</button>
-
             </form>
         </div>
     )
